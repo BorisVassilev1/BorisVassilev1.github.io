@@ -10,7 +10,12 @@
     }
 
     function apply(theme) {
+        // Switch instantly: without this, elements with background transitions
+        // fade at their own speed and lag behind the rest of the page.
+        root.classList.add('theme-switching');
         root.dataset.theme = theme;
+        void root.offsetHeight; // force style recalc while transitions are off
+        requestAnimationFrame(() => root.classList.remove('theme-switching'));
         document.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
     }
 

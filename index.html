@@ -15,6 +15,9 @@
 			document.documentElement.dataset.theme = stored || (prefersLight ? 'light' : 'dark');
 		})();
 	</script>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
 	<link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -28,26 +31,27 @@
 			<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
 		</svg>
 	</button>
+
 	<div class="container">
-		<header>
-			<h1>Boris Vassilev</h1>
-			<nav>
-				<a class="cool-border" href="https://github.com/BorisVassilev1" target="_blank">GitHub</a>
-				<a class="cool-border" href="https://linkedin.com/in/cdnomlqko" target="_blank">LinkedIn</a>
-				<a class="cool-border" href="mailto:borisnv@uni-sofia.bg">Email</a>
-			</nav>
+		<header class="hero">
+			<div class="avatar">
+				<img src="pfp.jpg" alt="Boris Vassilev" class="profile-pic">
+			</div>
+			<div class="hero-text">
+				<h1>Boris Vassilev</h1>
+				<p class="tagline">Computational linguistics · Computer graphics · High-performance computing</p>
+				<nav>
+					<a class="cool-border" href="https://github.com/BorisVassilev1" target="_blank" rel="noopener">GitHub</a>
+					<a class="cool-border" href="https://linkedin.com/in/cdnomlqko" target="_blank" rel="noopener">LinkedIn</a>
+					<a class="cool-border" href="mailto:borisnv@uni-sofia.bg">Email</a>
+				</nav>
+			</div>
 		</header>
 
-		<section style="display: flex; align-items: center; justify-content: center; flex-direction: row; margin-bottom: 50px;gap: 100px">
-			<image src="pfp.jpg"
-				   alt="Profile Picture"
-				   width="10%"
-				   class="profile-pic">
-			<div class="about">
-				<h2 style="align: center;">About Me</h2>
-				<p>I am a Master's student in Computational Linguistics at Sofia University, where I also completed my Bachelor's degree in Computer Science. I work as a researcher at the Bulgarian Academy of Sciences on an AI-based movie dubbing system, focusing on finite-state methods for NLP. I also have a strong passion for computer graphics, high-performance computing and game development.</p>
-				<p>In my free time, I enjoy exploring new technologies, contributing to open-source projects, and working on personal coding projects that challenge my abilities and expand my knowledge.</p>
-			</div>
+		<section class="about">
+			<h2>About Me</h2>
+			<p>I am a Master's student in Computational Linguistics at Sofia University, where I also completed my Bachelor's degree in Computer Science. I work as a researcher at the Bulgarian Academy of Sciences on an AI-based movie dubbing system, focusing on finite-state methods for NLP. I also have a strong passion for computer graphics, high-performance computing and game development.</p>
+			<p>In my free time, I enjoy exploring new technologies, contributing to open-source projects, and working on personal coding projects that challenge my abilities and expand my knowledge.</p>
 		</section>
 
 		<section class="projects">
@@ -75,67 +79,69 @@
 					alt="JGLUtil Project Image">
 					</a>
 				-->
-				<a class="project-card" href="https://github.com/BorisVassilev1/yoghurtgl" data-time="2022">
-					<h3>
-						YoghurtGL
-					</h3>
-					<p>A C++ gui-less game engine using ECS built with OpenGL. Features a PBR renderer and a GPU path tracer.</p>
-					<img src="https://drive.google.com/thumbnail?id=110osTozUbIyYYl-WG-onTJ56pytweWTd"
-						 alt="YoghurtGL Project Image">
-					<img src="https://drive.google.com/thumbnail?id=1sRir8FPeh9nHrYyl-iSlhj9ytEPnj14U"
-						 alt="YoghurtGL Project Image">
-
+				<a class="project-card" href="https://github.com/BorisVassilev1/yoghurtgl" target="_blank" rel="noopener" data-time="2022">
+					<div class="thumb"><img src="./yoghurtgl.jpg" alt="YoghurtGL render"></div>
+					<div class="card-body">
+						<h3>YoghurtGL</h3>
+						<p>A C++ gui-less game engine using ECS built with OpenGL. Features a PBR renderer and a GPU path tracer.</p>
+						<ul class="tags"><li>C++</li><li>OpenGL</li><li>ECS</li><li>PBR</li></ul>
+					</div>
+					<span class="year">2022</span>
 				</a>
-				<a class="project-card" href="https://github.com/BorisVassilev1/sdp_2023" data-time="2023">
-					<h3>
-						LL(1) grammar parser
-					</h3>
-					<p>A C++ library of tools for Pushdown Automata and Finite State Transducers. 
-					Implements a parser generator for LL(1) grammars.</p>
-					<img src="./grammar.svg"
-						 style="fill: red"
-						 alt="LL(1) Project Image">
+				<a class="project-card" href="https://github.com/BorisVassilev1/sdp_2023" target="_blank" rel="noopener" data-time="2023">
+					<div class="thumb icon"><img src="./grammar.svg" alt="LL(1) grammar parser icon"></div>
+					<div class="card-body">
+						<h3>LL(1) grammar parser</h3>
+						<p>A C++ library of tools for Pushdown Automata and Finite State Transducers.
+						Implements a parser generator for LL(1) grammars.</p>
+						<ul class="tags"><li>C++</li><li>Automata</li><li>Parsing</li></ul>
+					</div>
+					<span class="year">2023</span>
 				</a>
-				<a class="project-card" href="https://github.com/BorisVassilev1/chaos-project" data-time="2025">
-					<h3>
-						CPU Path Tracer - Chaos Camp Project
-					</h3>
-					<p>A CPU path tracer with two-level acceleration structure, paired with a scene exporter from Blender. This project was part of the 2025 Chaos Camp</p>
-					<img src="https://raw.githubusercontent.com/BorisVassilev1/chaos-project/refs/heads/master/demo.png"
-						 width="2000"
-						 alt="Chaos Project Image">
+				<a class="project-card" href="https://github.com/BorisVassilev1/chaos-project" target="_blank" rel="noopener" data-time="2025">
+					<div class="thumb"><img src="https://raw.githubusercontent.com/BorisVassilev1/chaos-project/refs/heads/master/demo.png" alt="Path tracer render"></div>
+					<div class="card-body">
+						<h3>CPU Path Tracer - Chaos Camp Project</h3>
+						<p>A CPU path tracer with two-level acceleration structure, paired with a scene exporter from Blender. This project was part of the 2025 Chaos Camp</p>
+						<ul class="tags"><li>C++</li><li>Path tracing</li><li>Blender</li></ul>
+					</div>
+					<span class="year">2025</span>
 				</a>
-				<a class="project-card" href="https://github.com/BorisVassilev1/np-project" data-time="2024">
-					<h3>
-						C++ HTTP Server
-					</h3>
-					<p>A simple HTTP server written in C++ with multithreading support. Implements an interface similar to that of Node.js Express.</p>
-					<img src="./server-2.svg"
-						 alt="HTTP Server Project Image" width="75px">
+				<a class="project-card" href="https://github.com/BorisVassilev1/np-project" target="_blank" rel="noopener" data-time="2024">
+					<div class="thumb icon"><img src="./server-2.svg" alt="HTTP server icon"></div>
+					<div class="card-body">
+						<h3>C++ HTTP Server</h3>
+						<p>A simple HTTP server written in C++ with multithreading support. Implements an interface similar to that of Node.js Express.</p>
+						<ul class="tags"><li>C++</li><li>Networking</li><li>Multithreading</li></ul>
+					</div>
+					<span class="year">2024</span>
 				</a>
-				<a class="project-card" href="https://github.com/BorisVassilev1/spo_project" data-time="2025">
-					<h3>
-						N-body simulation
-					</h3>
-					<p>A study of implementation of parallel N-body simulation. Uses YoghurtGL as a base and run on GPU</p>
-					<img src="https://github.com/BorisVassilev1/spo_project/blob/master/doc/frame1.jpg?raw=true"
-						 alt="N-body Project Image" width="50%">
+				<a class="project-card" href="https://github.com/BorisVassilev1/spo_project" target="_blank" rel="noopener" data-time="2025">
+					<div class="thumb"><img src="https://github.com/BorisVassilev1/spo_project/blob/master/doc/frame1.jpg?raw=true" alt="N-body simulation frame"></div>
+					<div class="card-body">
+						<h3>N-body simulation</h3>
+						<p>A study of implementation of parallel N-body simulation. Uses YoghurtGL as a base and run on GPU</p>
+						<ul class="tags"><li>C++</li><li>GPU</li><li>YoghurtGL</li></ul>
+					</div>
+					<span class="year">2025</span>
 				</a>
-				<a class="project-card" href="https://github.com/BorisVassilev1/ssp-project" data-time="2024">
-					<h3>
-						System Programming Project
-					</h3>
-					<p>A multithreaded task system in C++ with priorities aim for real-time-ness. This is a university course project.</p>
-					<img src="./bullet-camera-svgrepo-com.svg"
-						 alt="System Programming Project Image" width="75px">
+				<a class="project-card" href="https://github.com/BorisVassilev1/ssp-project" target="_blank" rel="noopener" data-time="2024">
+					<div class="thumb icon"><img src="./bullet-camera-svgrepo-com.svg" alt="System programming project icon"></div>
+					<div class="card-body">
+						<h3>System Programming Project</h3>
+						<p>A multithreaded task system in C++ with priorities aim for real-time-ness. This is a university course project.</p>
+						<ul class="tags"><li>C++</li><li>Multithreading</li><li>Real-time</li></ul>
+					</div>
+					<span class="year">2024</span>
 				</a>
-				<a class="project-card" href="https://borisvassilev.itch.io/simplified-pacman" data-time="2023">
-					<h3>
-						Pacman
-					</h3>
-					<p>A simplified Pacman clone made using YoghurtGL. Made in a week for a job interview.</p>
-					<img src="https://img.itch.zone/aW1hZ2UvMjI0NDc4NC8xMzMwMDIxNi5wbmc=/347x500/rRG55O.png"
-						 alt="Game Jam Project Image">
+				<a class="project-card" href="https://borisvassilev.itch.io/simplified-pacman" target="_blank" rel="noopener" data-time="2023">
+					<div class="thumb"><img src="https://img.itch.zone/aW1hZ2UvMjI0NDc4NC8xMzMwMDIxNi5wbmc=/347x500/rRG55O.png" alt="Pacman game screenshot"></div>
+					<div class="card-body">
+						<h3>Pacman</h3>
+						<p>A simplified Pacman clone made using YoghurtGL. Made in a week for a job interview.</p>
+						<ul class="tags"><li>C++</li><li>YoghurtGL</li><li>Game</li></ul>
+					</div>
+					<span class="year">2023</span>
 				</a>
 				<!--
 					<a class="project-card" href="https://github.com/BorisVassilev1/FMI-Design-Patterns" data-time="2024">
@@ -147,66 +153,69 @@
 					alt="Design Patterns Project Image">
 					</a>
 				-->
-				<a class="project-card" href="https://github.com/boytchev/3d-assets" data-time="2024">
-					<h3>
-						Procedural 3D Assets
-					</h3>
-					<p>A collection of procedural 3D assets for Three.js projects. Includes furniture, electronics, and household items. 
-					Examples float in the background of this page. </p>
-					<img src="https://boytchev.github.io/3d-assets/demos/demo-mugs.jpg"
-						 alt="3D Assets Project Image">
+				<a class="project-card" href="https://github.com/boytchev/3d-assets" target="_blank" rel="noopener" data-time="2024">
+					<div class="thumb"><img src="https://boytchev.github.io/3d-assets/demos/demo-mugs.jpg" alt="Procedural mugs"></div>
+					<div class="card-body">
+						<h3>Procedural 3D Assets</h3>
+						<p>A collection of procedural 3D assets for Three.js projects. Includes furniture, electronics, and household items.
+						Examples float in the background of this page. </p>
+						<ul class="tags"><li>JavaScript</li><li>Three.js</li><li>Procedural</li></ul>
+					</div>
+					<span class="year">2024</span>
 				</a>
-				THIS IS THE END
 			</div>
 		</section>
 
 		<section class="education">
 			<h2>Education</h2>
-			<div class="education-card cool-border">
-				<h3>Sofia University</h3>
-				<p>Master's Degree in Computational Linguistics</p>
-				<p>Oct 2026 - Present</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Sofia University</h3>
-				<p>Bachelor's Degree in Computer Science, GPA: 5.73/6</p>
-				<p>Oct 2022 - July 2026</p>
-				<p>Relevant coursework: Algorithms, Data Structures, Computer Graphics, Statistical NLP and Information Theory, Applications of Finite State Automata</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Chaos Camp 2025</h3>
-				<p>May 2025 - Dec 2025</p>
-				<p>Two-part course on high performance computing and path tracing, with a multithreaded and a GPU-accelerated path tracer as projects.</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Sofia High School of Mathematics</h3>
-				<p>High School Diploma</p>
-				<p>2014 - 2022</p>
-				<p>Competed in physics and astronomy olimpiads.</p>
-			</div>
+			<ol class="timeline">
+				<li class="timeline-item current cool-border">
+					<span class="date">Oct 2026 – Present</span>
+					<h3>Sofia University</h3>
+					<p class="role">Master's Degree in Computational Linguistics</p>
+				</li>
+				<li class="timeline-item cool-border">
+					<span class="date">Oct 2022 – July 2026</span>
+					<h3>Sofia University</h3>
+					<p class="role">Bachelor's Degree in Computer Science, GPA: 5.73/6</p>
+					<p>Relevant coursework: Algorithms, Data Structures, Computer Graphics, Statistical NLP and Information Theory, Applications of Finite State Automata</p>
+				</li>
+				<li class="timeline-item cool-border">
+					<span class="date">May 2025 – Dec 2025</span>
+					<h3>Chaos Camp 2025</h3>
+					<p>Two-part course on high performance computing and path tracing, with a multithreaded and a GPU-accelerated path tracer as projects.</p>
+				</li>
+				<li class="timeline-item cool-border">
+					<span class="date">2014 – 2022</span>
+					<h3>Sofia High School of Mathematics</h3>
+					<p class="role">High School Diploma</p>
+					<p>Competed in physics and astronomy olimpiads.</p>
+				</li>
+			</ol>
 		</section>
 
 		<section class="work">
 			<h2>Work Experience</h2>
-			<div class="education-card cool-border">
-				<h3>Researcher at the Institute of Information and Communication Technologies, Bulgarian Academy of Sciences</h3>
-				<p>July 2025 - Present</p>
-				<p>Working in a team led by prof. Stoyan Mihov on a system for dubbing international movies in Bulgarian using AI. Focused on finite-state methods for tokenization and verbalization and on optimizing model inference.</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Educator at MNKnowledge</h3>
-				<p>March 2025 - April 2025</p>
-				<p>Leading practice sessions for interns at MM Solutions on C++ programming, data structures and algorithms.</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Research Associate</h3>
-				<p>July 2024 - Jan 2025</p>
-				<p>Working in collaboration with prof. Pavel Boytchev on the 3D-Assets project.</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Teaching Assistant at Sofia University</h3>
-				<p>Oct 2023 - Present</p>
-				<p>Leading seminars for the courses:</p>
+			<ol class="timeline">
+				<li class="timeline-item current cool-border">
+					<span class="date">July 2025 – Present</span>
+					<h3>Researcher at the Institute of Information and Communication Technologies, Bulgarian Academy of Sciences</h3>
+					<p>Working in a team led by prof. Stoyan Mihov on a system for dubbing international movies in Bulgarian using AI. Focused on finite-state methods for tokenization and verbalization and on optimizing model inference.</p>
+				</li>
+				<li class="timeline-item cool-border">
+					<span class="date">March 2025 – April 2025</span>
+					<h3>Educator at MNKnowledge</h3>
+					<p>Leading practice sessions for interns at MM Solutions on C++ programming, data structures and algorithms.</p>
+				</li>
+				<li class="timeline-item cool-border">
+					<span class="date">July 2024 – Jan 2025</span>
+					<h3>Research Associate</h3>
+					<p>Working in collaboration with prof. Pavel Boytchev on the 3D-Assets project.</p>
+				</li>
+				<li class="timeline-item current cool-border">
+					<span class="date">Oct 2023 – Present</span>
+					<h3>Teaching Assistant at Sofia University</h3>
+					<p>Leading seminars for the courses:</p>
 					<ul>
 						<li>Introduction to Programming</li>
 						<li>Object Oriented Programming</li>
@@ -215,40 +224,43 @@
 						<li>Discrete Structures</li>
 						<li>Information Retrieval, applications of Deep Neural Networks</li>
 					</ul>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Game Engine Programmer at Haemimont Games</h3>
-				<p>Aug 2023 - Dec 2023</p>
-				<p>Worked on the inhouse game engine, improving rendering and debugging tools.</p>
-			</div>
+				</li>
+				<li class="timeline-item cool-border">
+					<span class="date">Aug 2023 – Dec 2023</span>
+					<h3>Game Engine Programmer at Haemimont Games</h3>
+					<p>Worked on the inhouse game engine, improving rendering and debugging tools.</p>
+				</li>
+			</ol>
 		</section>
 
-		<section class="work">
+		<section class="volunteering">
 			<h2>Volunteering &amp; Organization</h2>
-			<div class="education-card cool-border">
-				<h3>Member of the FMI Student Council</h3>
-				<p>2025 - Present</p>
-				<p>Organizing events and activities for the students of the Faculty of Mathematics and Informatics. Managing event budgets and logistics, moderating guest speakers, and coordinating with university administration.</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Volunteer at Sofia University events</h3>
-				<p>2022 - Present</p>
-				<p>Volunteering at open days, student fairs and alumni events. Managing audio and video equipment, assisting with logistics, and providing information to visitors.</p>
-			</div>
-			<div class="education-card cool-border">
-				<h3>Organizer of <a href="https://itch.io/jam/sugaming-game-jam-2025" target="_blank">SUGaming Game Jam 2025</a></h3>
-				<p>16 - 18 May 2025</p>
-				<p>Organized a 48 hour game jam for university students, including marketing, sponsorship and logistics, plus preparatory game development workshops.</p>
-			</div>
+			<ol class="timeline">
+				<li class="timeline-item current cool-border">
+					<span class="date">2025 – Present</span>
+					<h3>Member of the FMI Student Council</h3>
+					<p>Organizing events and activities for the students of the Faculty of Mathematics and Informatics. Managing event budgets and logistics, moderating guest speakers, and coordinating with university administration.</p>
+				</li>
+				<li class="timeline-item current cool-border">
+					<span class="date">2022 – Present</span>
+					<h3>Volunteer at Sofia University events</h3>
+					<p>Volunteering at open days, student fairs and alumni events. Managing audio and video equipment, assisting with logistics, and providing information to visitors.</p>
+				</li>
+				<li class="timeline-item cool-border">
+					<span class="date">16 – 18 May 2025</span>
+					<h3>Organizer of <a href="https://itch.io/jam/sugaming-game-jam-2025" target="_blank" rel="noopener">SUGaming Game Jam 2025</a></h3>
+					<p>Organized a 48 hour game jam for university students, including marketing, sponsorship and logistics, plus preparatory game development workshops.</p>
+				</li>
+			</ol>
 		</section>
+
+		<footer>
+			<p>Contact: <a href="mailto:borisnv@uni-sofia.bg">borisnv@uni-sofia.bg</a></p>
+			<p>Follow me on <a href="https://www.youtube.com/@borisvassilev5185" target="_blank" rel="noopener">YouTube</a></p>
+			<p class="copyright">&copy; 2026 Boris Vassilev. All rights reserved.</p>
+		</footer>
 	</div>
-	<footer>
-		<p>Contact: <a href="mailto:borisnv@uni-sofia.bg">borisnv@uni-sofia.bg</a></p>
-		<p>Follow me on 
-			<a href="https://www.youtube.com/@borisvassilev5185" style="color: rgb(var(--blue))">YouTube</a></p>
-		<p>&copy; 2026 Boris Vassilev. All rights reserved.</p>
-	</footer>
-	<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> -->
+
 	<script type="importmap">
 		{
 			"imports": {
@@ -262,38 +274,24 @@
 	<script type="module">
 		import { Bookshelf } from '3d-assets/bookshelf.js';
 		import { Chair } from '3d-assets/chair.js';
-		import { Doorframe } from '3d-assets/doorframe.js';
-		import { Drawer } from '3d-assets/drawer.js';
-		import { DrinkCan } from '3d-assets/drink-can.js';
 		import { Monitor } from '3d-assets/monitor.js';
 		import { Mug } from '3d-assets/mug.js';
-		import { PhotoFrame } from '3d-assets/photo-frame.js';
-		import { Plate } from '3d-assets/plate.js';
-		import { RoundBox } from '3d-assets/round-box.js';
-		import { Speaker } from '3d-assets/speaker.js';
 		import { Stool } from '3d-assets/stool.js';
 		import { Table } from '3d-assets/table.js';
 		import { Wardrobe } from '3d-assets/wardrobe.js';
-		import { WineBottle } from '3d-assets/wine-bottle.js';
-		import { WineGlass } from '3d-assets/wine-glass.js';
 
 		import * as THREE from 'three';
 		import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 
-		// Create a rotating cube in the background
 		const scene = new THREE.Scene();
 		const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 		const renderer = new THREE.WebGLRenderer({ alpha: true });
 		renderer.setSize(window.innerWidth, window.innerHeight);
 		renderer.setPixelRatio(window.devicePixelRatio);
-		renderer.domElement.style.position = 'fixed';
-		renderer.domElement.style.top = '0';
-		renderer.domElement.style.left = '0';
-		renderer.domElement.style.zIndex = '-3';
+		renderer.domElement.classList.add('bg-canvas');
 		renderer.toneMapping = THREE.ACESFilmicToneMapping;
 		renderer.toneMappingExposure = 1;
-		const container = document.querySelector('.container');
-		container.appendChild(renderer.domElement); // Attach the renderer to the container
+		document.body.appendChild(renderer.domElement);
 
 		// Load HDR environment map
 		new RGBELoader()
@@ -304,84 +302,71 @@
 				scene.background = null; // Disable HDR as the background
 			});
 
-		// Add lighting
-		const ambientLight = new THREE.AmbientLight(0x404040, 0.6); // soft white light
-		scene.add(ambientLight);
-
+		scene.add(new THREE.AmbientLight(0x404040, 0.6));
 		const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
 		directionalLight.position.set(5, 5, 5);
 		scene.add(directionalLight);
 
-		// Use MeshPhysicalMaterial for PBR
-		const material = new THREE.MeshPhysicalMaterial({
-			color: 0xffffff,
-			metalness: 0.0,
-			roughness: 0.8,
-			clearcoat: 0.1,
-			clearcoatRoughness: 0.1
-		});
-
-		// Pure white objects wash out on the light background; tint them a bit.
-		function updateMaterialForTheme() {
-			material.color.set(document.documentElement.dataset.theme === 'light' ? 0xbcc0cc : 0xffffff);
+		// Each object gets its own material, colored by a palette variable from
+		// the CSS, so it follows the Mocha/Latte switch.
+		const themed = [];
+		function paletteColor(name) {
+			const rgb = getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+			return new THREE.Color('rgb(' + rgb + ')');
 		}
-		updateMaterialForTheme();
-		document.addEventListener('themechange', updateMaterialForTheme);
+		function updateColors() {
+			for (const { material, colorVar } of themed) material.color.copy(paletteColor(colorVar));
+		}
 
-		function placeObject(type, position, scale, offset = new THREE.Vector3(0, 0, 0)) {
-			let object = new type(type.defaults);
-			object.position.copy(offset);
-			object.scale.set(scale, scale, scale);
-			object.traverse(function (child) {
-				if (child instanceof THREE.Mesh) {
-					child.material = material;
-				}
+		function placeObject(type, colorVar, position, scale, offset = new THREE.Vector3(0, -0.5, 0)) {
+			const material = new THREE.MeshPhysicalMaterial({
+				metalness: 0.0,
+				roughness: 0.6,
+				clearcoat: 0.3,
+				clearcoatRoughness: 0.2
 			});
-			let parent = new THREE.Object3D();
+			themed.push({ material, colorVar });
+			const object = new type(type.defaults);
+			object.position.copy(offset);
+			object.scale.setScalar(scale);
+			object.traverse((child) => { if (child.isMesh) child.material = material; });
+			const parent = new THREE.Object3D();
 			parent.add(object);
 			parent.position.copy(position);
 			scene.add(parent);
-			return parent
+			return parent;
 		}
 
-		let chair = placeObject(Chair, new THREE.Vector3(2, -4, 0), 2, new THREE.Vector3(0, -0.5, 0));
-		let table = placeObject(Table, new THREE.Vector3(-4, -6, 0), 1.5, new THREE.Vector3(0, -0.5, 0));
-		let bookshelf = placeObject(Bookshelf, new THREE.Vector3(0, -8, 0), 2, new THREE.Vector3(0, -0.5, 0));
-		let wardrobe = placeObject(Wardrobe, new THREE.Vector3(5, -12, -3), 2.5, new THREE.Vector3(0, -0.5, 0));
-		let stool = placeObject(Stool, new THREE.Vector3(4, -16, 0), 1.8, new THREE.Vector3(0, -0.5, 0));
-		let monitor = placeObject(Monitor, new THREE.Vector3(2, -20, 0), 1.2, new THREE.Vector3(0, -0.5, 0));
-		let mug = placeObject(Mug, new THREE.Vector3(-3, -24, 0), 1, new THREE.Vector3(0, -0.5, 0));
-
-		let objects = {
-			chair, table, bookshelf, wardrobe, stool, monitor, mug
-		};
+		const objects = [
+			placeObject(Chair,     'mauve',    new THREE.Vector3(2, -4, 0), 2),
+			placeObject(Table,     'peach',    new THREE.Vector3(-4, -6, 0), 1.5),
+			placeObject(Bookshelf, 'blue',     new THREE.Vector3(0, -8, 0), 2),
+			placeObject(Wardrobe,  'green',    new THREE.Vector3(5, -12, -3), 2.5),
+			placeObject(Stool,     'pink',     new THREE.Vector3(4, -16, 0), 1.8),
+			placeObject(Monitor,   'teal',     new THREE.Vector3(2, -20, 0), 1.2),
+			placeObject(Mug,       'yellow',   new THREE.Vector3(-3, -24, 0), 1),
+		];
+		updateColors();
+		document.addEventListener('themechange', updateColors);
 
 		camera.position.z = 5;
 
 		function onScroll() {
-			const scrollY = window.scrollY;
-			camera.position.y = -scrollY * 0.005;
+			camera.position.y = -window.scrollY * 0.005;
 		}
 		onScroll();
-
-		// Update camera position based on scroll
 		window.addEventListener('scroll', onScroll);
 
-		let c = new THREE.Clock(true);
-
+		const clock = new THREE.Clock(true);
 		function animate() {
 			requestAnimationFrame(animate);
-
-			// Rotate objects for a dynamic effect
-			let d = c.getDelta();
-			for (let key in objects) {
-				objects[key].rotation.x += 0.2 * d;
-				objects[key].rotation.y += 0.2 * d;
+			const d = clock.getDelta();
+			for (const o of objects) {
+				o.rotation.x += 0.2 * d;
+				o.rotation.y += 0.2 * d;
 			}
-
 			renderer.render(scene, camera);
 		}
-
 		animate();
 
 		window.addEventListener('resize', () => {
@@ -390,20 +375,11 @@
 			renderer.setSize(window.innerWidth, window.innerHeight);
 		});
 
-		var toSort = document.getElementById('list').children;
-		toSort = Array.prototype.slice.call(toSort, 0);
-		console.log(toSort);
-		toSort.sort(function(a, b) {
-			var aord = +a.dataset.time;
-			var bord = +b.dataset.time;
-			return - aord + bord;
-		});
-		var parent = document.getElementById('list');
-		parent.innerHTML = "";
-		for(var i = 0, l = toSort.length; i < l; i++) {
-			parent.appendChild(toSort[i]);
-		}
-
+		// Newest projects first
+		const list = document.getElementById('list');
+		[...list.children]
+			.sort((a, b) => +b.dataset.time - +a.dataset.time)
+			.forEach((card) => list.appendChild(card));
 	</script>
 	<script src="js/theme.js"></script>
 	<script src="js/mobile-hover.js"></script>

@@ -1,4 +1,8 @@
 document.addEventListener('DOMContentLoaded', function() {
+    // Only on devices that can't hover (touch screens): highlight the card
+    // closest to the middle of the viewport instead.
+    if (!window.matchMedia('(hover: none)').matches) return;
+
     const projectCards = document.querySelectorAll('.project-card');
     
     // Create intersection observer for mobile hover effect

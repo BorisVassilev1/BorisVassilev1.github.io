@@ -1,3 +1,11 @@
+/* =========================================================================
+   Palette: Catppuccin Mocha (dark, default) and Catppuccin Latte (light).
+   Colors are stored as bare "r, g, b" triplets so they can be used as
+   rgb(var(--x)) or rgba(var(--x), alpha). Never use var(--x) directly as a
+   color: it is not a valid color on its own.
+   Every color on the page goes through these variables, so switching
+   data-theme swaps the whole site between Mocha and Latte.
+   ========================================================================= */
 :root {
     --rosewater: 245, 224, 220;
     --flamingo: 242, 205, 205;
@@ -25,11 +33,34 @@
     --base: 30, 30, 46;
     --mantle: 24, 24, 37;
     --crust: 17, 17, 27;
+
+    /* Semantic roles (Mocha) */
+    --bg-1: var(--base);
+    --bg-2: var(--mantle);
+    --bg-3: var(--crust);
+    --panel: var(--mantle);
+    --panel-alpha: 0.7;
+    --card: var(--crust);
+    --card-alpha: 0.8;
+    --card-hover: var(--mantle);
+    --border: var(--surface0);
+    --shadow: var(--crust);
+    --shadow-alpha: 0.35;
+    --heading: var(--peach);
+    --title: var(--green);
+    --link: var(--sapphire);
+    --link-hover: var(--sky);
+    --glow-a: var(--blue);
+    --glow-b: var(--green);
+    --glow-halo: 1;       /* opacity of the blurred halo */
+    --glow-ring: 0px;     /* width of the crisp gradient ring */
+
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
     color-scheme: dark;
 }
 
-/* Catppuccin Latte. Applied via data-theme, which is set before first paint
-   from localStorage or prefers-color-scheme (see the inline script in <head>). */
 :root[data-theme="light"] {
     --rosewater: 220, 138, 120;
     --flamingo: 221, 120, 120;
@@ -57,8 +88,521 @@
     --base: 239, 241, 245;
     --mantle: 230, 233, 239;
     --crust: 220, 224, 232;
+
+    /* Semantic roles (Latte): cards sit brighter than the background */
+    --panel: var(--base);
+    --panel-alpha: 0.8;
+    --card: var(--base);
+    --card-alpha: 0.9;
+    --card-hover: var(--base);
+    --border: var(--crust);
+    --shadow: var(--overlay0);
+    --shadow-alpha: 0.25;
+    --link: var(--blue);
+    --link-hover: var(--sapphire);
+    /* A blurred neon halo reads as a smudge on a light page, so Latte uses a
+       crisp gradient ring with only a faint halo around it. */
+    --glow-a: var(--mauve);
+    --glow-b: var(--sapphire);
+    --glow-halo: 0.35;
+    --glow-ring: 2px;
+
     color-scheme: light;
 }
+
+/* ========================================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    color: rgb(var(--text));
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 2rem;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(135deg,
+            rgb(var(--bg-1)) 0px,
+            rgb(var(--bg-1)) 33px,
+            rgb(var(--bg-2)) 33px,
+            rgb(var(--bg-2)) 66px,
+            rgb(var(--bg-3)) 66px,
+            rgb(var(--bg-3)) 100px);
+    z-index: -4;
+}
+
+.bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+p a,
+h3 a,
+footer a {
+    color: rgb(var(--link));
+    transition: color 0.2s;
+}
+
+p a:hover,
+h3 a:hover,
+footer a:hover {
+    color: rgb(var(--link-hover));
+    text-decoration: underline;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+section {
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+section > h2 {
+    color: rgb(var(--heading));
+    font-size: 1.9rem;
+    margin-bottom: 1.75rem;
+    display: inline-block;
+}
+
+section > h2::after {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 2.5rem;
+    margin-top: 0.4rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgb(var(--glow-a)), rgb(var(--glow-b)));
+}
+
+/* Shared "glass panel" look */
+.hero,
+.about,
+footer {
+    background-color: rgba(var(--panel), var(--panel-alpha));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--border), 0.6);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(var(--shadow), var(--shadow-alpha));
+}
+
+/* ---------------------------------------------------------------- Hero */
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding: 2.5rem 3rem;
+    margin-top: 2rem;
+}
+
+.avatar {
+    flex: none;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from var(--angle),
+            rgb(var(--glow-a)),
+            rgb(var(--glow-b)),
+            rgb(var(--glow-a)));
+    animation: 8s spin linear infinite;
+}
+
+.profile-pic {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgb(var(--panel));
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, rgb(var(--glow-a)), rgb(var(--glow-b)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    width: fit-content;
+}
+
+.tagline {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: rgb(var(--subtext0));
+    margin: 0.5rem 0 1.5rem;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+nav a.cool-border {
+    margin: 0;
+    padding: 0.5rem 1.2rem;
+    font-weight: 500;
+    color: rgb(var(--link));
+    border: 1px solid rgba(var(--border), 0.8);
+}
+
+/* --------------------------------------------------------------- About */
+
+.about {
+    padding: 2rem 2.5rem;
+}
+
+.about p {
+    color: rgb(var(--subtext1));
+    max-width: 75ch;
+}
+
+.about p + p {
+    margin-top: 0.9rem;
+}
+
+/* ------------------------------------------------------------ Projects */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(var(--card), var(--card-alpha));
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(var(--border), 0.6);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(var(--shadow), var(--shadow-alpha));
+    transition: background-color 0.2s, backdrop-filter 0.2s;
+}
+
+/* Animated glow: ::after is the crisp ring, ::before the blurred halo.
+   They sit at z-index -1; while the card has a backdrop-filter it is its own
+   stacking context, which is why hover drops the filter (the glow then goes
+   behind the card instead of over its background). */
+.project-card::after,
+.project-card::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--glow-ring) - 1px);
+    border-radius: 13px;
+    pointer-events: none;
+    z-index: -1;
+    background: conic-gradient(from var(--angle),
+            transparent 20%,
+            rgb(var(--glow-a)) 30%,
+            transparent 40%,
+            transparent 70%,
+            rgb(var(--glow-b)) 80%,
+            transparent 90%);
+    opacity: 0;
+    animation: 3s spin linear infinite;
+    transition: opacity 0.2s;
+}
+
+.project-card::before {
+    filter: blur(20px);
+}
+
+.project-card:hover,
+.project-card.mobile-hover {
+    background-color: rgb(var(--card-hover));
+    backdrop-filter: none;
+    transition: background-color 0.2s, backdrop-filter 0s;
+}
+
+.project-card:hover::after,
+.project-card.mobile-hover::after {
+    opacity: 1;
+}
+
+.project-card:hover::before,
+.project-card.mobile-hover::before {
+    opacity: var(--glow-halo);
+}
+
+.thumb {
+    height: 180px;
+    border-radius: 11px 11px 0 0;
+    overflow: hidden;
+    background: rgba(var(--surface0), 0.5);
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.thumb.icon {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 50% 60%, rgba(var(--glow-a), 0.18), rgba(var(--surface0), 0.35) 70%);
+}
+
+.thumb.icon img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.project-card:hover .thumb img,
+.project-card.mobile-hover .thumb img {
+    transform: scale(1.06);
+}
+
+.card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.project-card h3 {
+    color: rgb(var(--title));
+    font-size: 1.2rem;
+}
+
+.project-card p {
+    color: rgb(var(--subtext0));
+    margin: 0.6rem 0 1rem;
+}
+
+.year {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    color: rgb(var(--text));
+    background: rgba(var(--crust), 0.8);
+    backdrop-filter: blur(4px);
+}
+
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+}
+
+.tags li {
+    --tag: var(--blue);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    color: rgb(var(--tag));
+    background: rgba(var(--tag), 0.14);
+    border: 1px solid rgba(var(--tag), 0.3);
+}
+
+.tags li:nth-child(4n+2) { --tag: var(--mauve); }
+.tags li:nth-child(4n+3) { --tag: var(--teal); }
+.tags li:nth-child(4n+4) { --tag: var(--peach); }
+
+/* ------------------------------------------------------------ Timeline */
+
+.timeline {
+    list-style: none;
+    position: relative;
+    margin-left: 0.5rem;
+    padding-left: 2rem;
+    border-left: 2px solid rgba(var(--surface1), 0.8);
+}
+
+.timeline-item.cool-border {
+    position: relative;
+    margin: 0 0 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background-color: rgba(var(--panel), var(--panel-alpha));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(var(--border), 0.6);
+    box-shadow: 0 4px 20px rgba(var(--shadow), var(--shadow-alpha));
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item h3 {
+    font-size: 1.15rem;
+    color: rgb(var(--text));
+}
+
+.timeline-item .role {
+    color: rgb(var(--title));
+    font-weight: 500;
+}
+
+.timeline-item p {
+    color: rgb(var(--subtext0));
+    margin-top: 0.35rem;
+}
+
+.timeline-item ul {
+    color: rgb(var(--subtext0));
+    margin: 0.35rem 0 0 1.5rem;
+}
+
+.date {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: rgb(var(--overlay2));
+    margin-bottom: 0.25rem;
+}
+
+/* The dot on the timeline line */
+.date::before {
+    content: '';
+    position: absolute;
+    left: calc(-2rem - 1px - 7px);  /* list padding + half the line + half the dot */
+    top: 1.55rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: rgb(var(--bg-1));
+    border: 2px solid rgb(var(--overlay1));
+}
+
+.current .date {
+    color: rgb(var(--green));
+}
+
+.current .date::before {
+    background: rgb(var(--green));
+    border-color: rgb(var(--green));
+    animation: pulse 2.5s ease-out infinite;
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(var(--green), 0.6); }
+    70%  { box-shadow: 0 0 0 10px rgba(var(--green), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--green), 0); }
+}
+
+/* --------------------------------------------- Glowing border (generic) */
+
+.cool-border {
+    position: relative;
+    display: inline-block;
+    border-radius: 8px;
+    background: rgba(var(--surface0), 0.4);
+    transition: background-color 0.2s, backdrop-filter 0.2s;
+}
+
+.cool-border:hover {
+    backdrop-filter: none;
+    background-color: rgb(var(--card-hover));
+    transition: background-color 0.2s, backdrop-filter 0s;
+}
+
+.cool-border::after,
+.cool-border::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--glow-ring) - 1px);
+    border-radius: 9px;
+    pointer-events: none;
+    z-index: -1;
+    background: conic-gradient(from var(--angle),
+            transparent 0%,
+            rgb(var(--glow-a)) 100%);
+    opacity: 0;
+    animation: 3s spin linear infinite;
+    transition: opacity 0.2s;
+}
+
+.cool-border::before {
+    filter: blur(10px);
+}
+
+.cool-border:hover::after {
+    opacity: 1;
+}
+
+.cool-border:hover::before {
+    opacity: var(--glow-halo);
+}
+
+.timeline-item.cool-border {
+    display: block;
+    border-radius: 12px;
+}
+
+.timeline-item.cool-border::after,
+.timeline-item.cool-border::before {
+    border-radius: 13px;
+}
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes spin {
+    from { --angle: 0deg; }
+    to   { --angle: 360deg; }
+}
+
+/* -------------------------------------------------------------- Footer */
+
+footer {
+    margin-top: 4rem;
+    padding: 2rem;
+    text-align: center;
+    color: rgb(var(--subtext1));
+}
+
+footer .copyright {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: rgb(var(--overlay1));
+}
+
+/* --------------------------------------------------------- Theme toggle */
 
 .theme-toggle {
     position: fixed;
@@ -71,7 +615,7 @@
     place-items: center;
     border: 1px solid rgba(var(--surface1), 0.8);
     border-radius: 50%;
-    background: rgba(var(--mantle), 0.7);
+    background: rgba(var(--panel), 0.7);
     backdrop-filter: blur(10px);
     color: rgb(var(--text));
     cursor: pointer;
@@ -83,8 +627,9 @@
     transform: rotate(20deg);
 }
 
-.theme-toggle:focus-visible {
-    outline: 2px solid rgb(var(--blue));
+.theme-toggle:focus-visible,
+a:focus-visible {
+    outline: 2px solid rgb(var(--glow-a));
     outline-offset: 2px;
 }
 
@@ -98,383 +643,62 @@
 :root[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 :root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* -------------------------------------------------------------- Mobile */
 
-body {
-    color: rgb(var(--text));
-    font-family: system-ui, -apple-system, sans-serif;
-    margin: 0;
-    padding: 2rem;
-    line-height: 1.6;
-    position: relative;
-    /* Needed for the pseudo-element */
-    overflow-x: hidden;
-}
-
-body::before {
-    content: '';
-    position: absolute;
-    top: 0%;
-    left: 0%;
-    width: 100%;
-    height: 100%;
-    background:
-        repeating-linear-gradient(135deg,
-            rgb(var(--base)) 0px,
-            rgb(var(--base)) 33px,
-            rgb(var(--mantle)) 33px,
-            rgb(var(--mantle)) 66px,
-            rgba(var(--crust)) 66px,
-            rgba(var(--crust)) 100px);
-    background-repeat: repeat;
-    background-size: 100% 100%;
-    /*filter: brightness(0.7) blur(0px);*/
-    z-index: -4;
-    /* Lower z-index to ensure the cube is visible */
-    box-shadow: none;
-}
-
-body::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(var(--mantle), 0.0);
-    /* Adds a dark overlay */
-    z-index: -1;
-    /* Places it above the blurred background */
-    box-shadow: none;
-    /* Ensures no vignette effect */
-}
-
-.container {
-    max-width: 1300px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-    padding-bottom: 4rem;
-}
-
-header {
-    background-color: rgba(var(--mantle), 0.7);
-    /* Mantle with 70% opacity */
-    backdrop-filter: blur(10px);
-    /* Adds blur effect to the header background */
-    padding: 2rem;
-    text-align: center;
-    border-radius: 8px;
-}
-
-header h1 {
-    color: var(--text);
-    margin: 1rem;
-}
-
-nav {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-}
-
-nav a {
-    color: var(--blue);
-    text-decoration: none;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    transition: background-color 0.2s;
-}
-
-nav a:hover {
-    background-color: rgb(var(--surface0));
-}
-
-section {
-    padding: 2rem;
-    max-width: 1300px;
-    margin: 0 auto;
-}
-
-.about {
-    text-align: justify;
-    color: var(--subtext1);
-    background-color: rgba(var(--mantle), 0.7);
-	border-radius: 8px;
-	backdrop-filter: blur(10px);
-	margin-bottom: 2rem;
-	margin-top: 2rem;
-	overflow: hidden;
-	width: 50%;
-	min-width: 300px;
-	padding: 1rem;
-}
-.about h2 {
-	color: var(--peach);
-	margin-bottom: 1rem;
-	text-align: center;
-}
-.profile-pic {
-	width: 20%;
-	border-radius: 50%;
-	margin-bottom: 1rem;
-	border: 4px solid rgb(var(--surface0));
-	min-width: 200px;
-}
-
-.projects h2 {
-    color: var(--peach);
-    margin-bottom: 2rem;
-}
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	padding: 50px;
-    gap: 2rem;
-	overflow: hidden;
-}
-
-.project-card {
-    background-color: rgba(var(--crust), 0.8);
-    position: relative;
-    backdrop-filter: blur(5px);
-    padding: 1.5rem;
-    margin: 0.5rem;
-    border-radius: 8px;
-    overflow: visible;
-    max-height: 300px;
-    transition: max-height 0.5s ease, background 0.2s, backdrop-filter 0.2s, padding 0.2s, margin 0.2s;
-}
-
-.project-card::after,
-.project-card::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100%;
-    height: 100%;
-    translate: -50% -50%;
-    border-radius: 8px;
-    pointer-events: none;
-    z-index: -1;
-    background: conic-gradient(from var(--angle),
-            transparent 20%,
-            rgb(var(--blue)) 30%,
-            transparent 40%,
-            transparent 70%,
-            rgb(var(--green)) 80%,
-            transparent 90%);
-    padding: 4px;
-    opacity: 0;
-    animation: 3s spin linear infinite;
-    transition: opacity 0.2s -0.2s;
-}
-
-.project-card::before {
-    filter: blur(20px);
-}
-
-.project-card:hover::after,
-.project-card:hover::before {
-    opacity: 1.0;
-    transition: opacity 0.2s 0.2s;
-}
-
-@property --angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
-@keyframes spin {
-    from {
-        --angle: 0deg;
-    }
-
-    to {
-        --angle: 360deg;
-    }
-}
-
-.project-card:hover {
-    background: rgb(var(--mantle));
-    max-height: 500px; /* Expanded height to reveal the image */
-    transition: max-height 0.5s ease, background 0.2s, padding 0.2s, margin 0.2s, backdrop-filter 0.0s 0.0s;
-    padding: 2.5rem;
-    margin: 0rem;
-    backdrop-filter: none;
-}
-
-.project-card img {
-    display: block; /* Ensure the image is part of the layout */
-    width: 90%;
-    max-height: 100%; /* Ensure the image fits within the card */
-    max-width: 100%; /**/
-    object-fit: cover; /* Maintain aspect ratio and cover the available space */
-    margin: 1rem auto 0 auto; /* Center horizontally with top margin */
-    border-radius: 8px;
-    opacity: 0; /* Start fully transparent */
-    transition: opacity 0.3s ease-in-out; /* Add fade-in effect */
-}
-
-.project-card:hover img {
-    opacity: 1; /* Fade in to fully visible */
-}
-
-.project-card h3 a {
-    color: var(--green);
-    text-decoration: none;
-}
-
-.project-card p {
-    color: var(--subtext0);
-    margin-top: 1rem;
-}
-
-a {
-	all: unset;
-}
-
-.links {
-    text-align: center;
-    margin-top: 2rem;
-}
-
-.links a {
-    color: var(--teal);
-    text-decoration: none;
-    margin: 0 1rem;
-    font-size: 1.2rem;
-    transition: color 0.2s;
-}
-
-.links a:hover {
-    color: var(--sky);
-}
-
-@media (max-width: 1200px) {
+@media (max-width: 700px) {
     body {
-        font-size: 16px;
-    }
-
-    section {
         padding: 1rem;
     }
 
-    .project-card.mobile-hover {
-        background: rgb(var(--mantle));
-        max-height: 500px; /* Expanded height to reveal the image */
-        transition: max-height 0.5s ease, background 0.2s, padding 0.2s, margin 0.2s, backdrop-filter 0.0s 0.0s;
-        padding: 2.5rem;
-        margin: 0rem;
-        backdrop-filter: none;
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+        padding: 2rem 1.5rem;
+        margin-top: 3rem; /* clear the fixed theme toggle */
     }
-    
-    .project-card.mobile-hover::after,
-    .project-card.mobile-hover::before {
-        opacity: 1.0;
+
+    .hero h1 {
+        margin: 0 auto;
     }
-    
-    .project-card.mobile-hover img {
-        opacity: 1;
+
+    nav {
+        justify-content: center;
+    }
+
+    .avatar {
+        width: 150px;
+        height: 150px;
+    }
+
+    .about {
+        padding: 1.5rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 1.25rem;
+    }
+
+    .date::before {
+        left: calc(-1.25rem - 1px - 7px);
     }
 }
 
-
-.cool-border {
-	position: relative;
-	border-radius: 8px;
-	background: rgba(var(--surface0), 0.4);
-    transition: background 0.2s 0.2s, backdrop-filter 0.2s, padding 0.2s, margin 0.2s;
-    margin: 1rem;
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
 }
 
-.cool-border:hover {
-    backdrop-filter: none;
-    background: rgb(var(--mantle));
-    transition: background 0.2s, padding 0.2s, margin 0.2s, backdrop-filter 0.0s 0.0s;
-}
-
-.cool-border::after,
-.cool-border::before {
-    --spin-speed: 3s;
-	content: '';
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	width: 100%;
-	height: 100%;
-	translate: -50% -50%;
-	border-radius: 8px;
-	pointer-events: none;
-	z-index: -1;
-	background: conic-gradient(from var(--angle),
-			transparent 0%,
-			rgb(var(--blue)) 100%
-			);
-	padding: 2px;
-	opacity: 0;
-	animation: var(--spin-speed) spin linear infinite;
-	transition: opacity 0.0s -0.2s;
-}
-.cool-border::before {
-	filter: blur(10px);
-}
-.cool-border:hover::after,
-.cool-border:hover::before {
-	opacity: 1.0;
-	transition: opacity 0.2s 0.2s;
-}
-
-.education-card {
-    padding: 2rem; 
-    background-color: rgba(var(--mantle), 0.7); 
-    border-radius: 8px; 
-    backdrop-filter: blur(10px);
-    margin: 1.5rem;
-}
-
-ul {
-    margin-left: 2rem;
-  }
-
-footer {
-    background-color: rgb(var(--crust)); 
-    color: rgb(var(--text));
-    text-align: center;  
-    margin-top: 10rem; 
-    border-radius: 8px;
-    z-index: 2;
-    position: absolute;
-    margin-bottom: 0;
-    width: 100%;
-    left: 0;
-    bottom: 0;
-    padding-bottom: 2rem;
-    padding-top: 2rem;
-    overflow: hidden;
-}
-/* Light theme: cards sit brighter than the background instead of darker */
-:root[data-theme="light"] .project-card {
-    background-color: rgba(255, 255, 255, 0.75);
-    box-shadow: 0 2px 12px rgba(var(--text), 0.08);
-}
-
-:root[data-theme="light"] .project-card:hover,
-:root[data-theme="light"] .project-card.mobile-hover,
-:root[data-theme="light"] .cool-border:hover {
-    background: rgb(255, 255, 255);
-}
-
-:root[data-theme="light"] header,
-:root[data-theme="light"] .about,
-:root[data-theme="light"] .education-card {
-    background-color: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 2px 12px rgba(var(--text), 0.08);
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
