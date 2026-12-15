@@ -332,7 +332,10 @@ nav a.cool-border {
             transparent 90%);
     opacity: 0;
     animation: 3s spin linear infinite;
-    transition: opacity 0.2s;
+    /* Negative delay = jump straight to hidden on mouse-leave: the
+       backdrop-filter returns at once, which moves the glow in FRONT of the
+       card background, so it must not linger. */
+    transition: opacity 0.2s -0.2s;
 }
 
 .project-card::before {
@@ -349,11 +352,15 @@ nav a.cool-border {
 .project-card:hover::after,
 .project-card.mobile-hover::after {
     opacity: 1;
+    /* Wait for the card background to finish turning opaque, or the glow
+       shows through it. */
+    transition: opacity 0.2s 0.2s;
 }
 
 .project-card:hover::before,
 .project-card.mobile-hover::before {
     opacity: var(--glow-halo);
+    transition: opacity 0.2s 0.2s;
 }
 
 .thumb {
@@ -551,7 +558,10 @@ nav a.cool-border {
             rgb(var(--glow-a)) 100%);
     opacity: 0;
     animation: 3s spin linear infinite;
-    transition: opacity 0.2s;
+    /* Negative delay = jump straight to hidden on mouse-leave: the
+       backdrop-filter returns at once, which moves the glow in FRONT of the
+       card background, so it must not linger. */
+    transition: opacity 0.2s -0.2s;
 }
 
 .cool-border::before {
@@ -560,10 +570,14 @@ nav a.cool-border {
 
 .cool-border:hover::after {
     opacity: 1;
+    /* Wait for the card background to finish turning opaque, or the glow
+       shows through it. */
+    transition: opacity 0.2s 0.2s;
 }
 
 .cool-border:hover::before {
     opacity: var(--glow-halo);
+    transition: opacity 0.2s 0.2s;
 }
 
 .timeline-item.cool-border {
