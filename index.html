@@ -5,10 +5,29 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Boris Vassilev Portfolio</title>
+	<script>
+		// Set the theme before first paint to avoid a flash of the wrong theme.
+		// An explicit choice (localStorage) wins; otherwise follow the OS setting.
+		(function () {
+			var stored = null;
+			try { stored = localStorage.getItem('theme'); } catch (e) {}
+			var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+			document.documentElement.dataset.theme = stored || (prefersLight ? 'light' : 'dark');
+		})();
+	</script>
 	<link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+	<button class="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
+		<svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<circle cx="12" cy="12" r="4"/>
+			<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+		</svg>
+		<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+			<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+		</svg>
+	</button>
 	<div class="container">
 		<header>
 			<h1>Boris Vassilev</h1>
@@ -302,6 +321,13 @@
 			clearcoatRoughness: 0.1
 		});
 
+		// Pure white objects wash out on the light background; tint them a bit.
+		function updateMaterialForTheme() {
+			material.color.set(document.documentElement.dataset.theme === 'light' ? 0xbcc0cc : 0xffffff);
+		}
+		updateMaterialForTheme();
+		document.addEventListener('themechange', updateMaterialForTheme);
+
 		function placeObject(type, position, scale, offset = new THREE.Vector3(0, 0, 0)) {
 			let object = new type(type.defaults);
 			object.position.copy(offset);
@@ -379,6 +405,7 @@
 		}
 
 	</script>
+	<script src="js/theme.js"></script>
 	<script src="js/mobile-hover.js"></script>
 </body>
 
