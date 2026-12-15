@@ -300,67 +300,21 @@ nav a.cool-border {
 }
 
 .project-card {
+    --r: 12px;
     position: relative;
     display: flex;
     flex-direction: column;
     background-color: rgba(var(--card), var(--card-alpha));
     backdrop-filter: blur(5px);
     border: 1px solid rgba(var(--border), 0.6);
-    border-radius: 12px;
+    border-radius: var(--r);
     box-shadow: 0 4px 20px rgba(var(--shadow), var(--shadow-alpha));
-    transition: background-color 0.2s, backdrop-filter 0.2s;
-}
-
-/* Animated glow: ::after is the crisp ring, ::before the blurred halo.
-   They sit at z-index -1; while the card has a backdrop-filter it is its own
-   stacking context, which is why hover drops the filter (the glow then goes
-   behind the card instead of over its background). */
-.project-card::after,
-.project-card::before {
-    content: '';
-    position: absolute;
-    inset: calc(-1 * var(--glow-ring) - 1px);
-    border-radius: 13px;
-    pointer-events: none;
-    z-index: -1;
-    background: conic-gradient(from var(--angle),
-            transparent 20%,
-            rgb(var(--glow-a)) 30%,
-            transparent 40%,
-            transparent 70%,
-            rgb(var(--glow-b)) 80%,
-            transparent 90%);
-    opacity: 0;
-    animation: 3s spin linear infinite;
-    /* Negative delay = jump straight to hidden on mouse-leave: the
-       backdrop-filter returns at once, which moves the glow in FRONT of the
-       card background, so it must not linger. */
-    transition: opacity 0.2s -0.2s;
-}
-
-.project-card::before {
-    filter: blur(20px);
+    transition: background-color 0.2s;
 }
 
 .project-card:hover,
 .project-card.mobile-hover {
     background-color: rgb(var(--card-hover));
-    backdrop-filter: none;
-    transition: background-color 0.2s, backdrop-filter 0s;
-}
-
-.project-card:hover::after,
-.project-card.mobile-hover::after {
-    opacity: 1;
-    /* Wait for the card background to finish turning opaque, or the glow
-       shows through it. */
-    transition: opacity 0.2s 0.2s;
-}
-
-.project-card:hover::before,
-.project-card.mobile-hover::before {
-    opacity: var(--glow-halo);
-    transition: opacity 0.2s 0.2s;
 }
 
 .thumb {
@@ -532,62 +486,106 @@ nav a.cool-border {
 /* --------------------------------------------- Glowing border (generic) */
 
 .cool-border {
+    --r: 8px;
     position: relative;
     display: inline-block;
-    border-radius: 8px;
-    background: rgba(var(--surface0), 0.4);
-    transition: background-color 0.2s, backdrop-filter 0.2s;
+    border-radius: var(--r);
+    background-color: rgba(var(--surface0), 0.4);
+    transition: background-color 0.2s;
 }
 
 .cool-border:hover {
-    backdrop-filter: none;
     background-color: rgb(var(--card-hover));
-    transition: background-color 0.2s, backdrop-filter 0s;
+}
+
+.timeline-item.cool-border {
+    --r: 12px;
+    display: block;
+}
+
+/* --------------------------------------------------- Animated glow border
+
+   Used by .project-card and .cool-border. ::after is the crisp ring,
+   ::before the blurred halo, both a spinning conic gradient.
+
+   Each glow layer is masked so it can only paint OUTSIDE the element's own
+   rounded box: the layer is grown by --pad on every side and given the same
+   amount of padding, so its content-box is exactly the element's border-box
+   (with matching rounded corners), and the mask cuts that content-box out.
+   So the glow can never show through the element, whatever its background
+   opacity or stacking context. That makes the old trick of dropping
+   backdrop-filter on hover and timing the fades around it unnecessary; that
+   trick raced with Chrome's compositor and flashed on mouse-leave. */
+
+.project-card,
+.cool-border {
+    isolation: isolate;
+}
+
+.project-card::after,
+.project-card::before,
+.cool-border::after,
+.cool-border::before {
+    --pad: var(--glow-ring);
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--pad));
+    padding: var(--pad);
+    border-radius: calc(var(--r) + var(--pad));
+    pointer-events: none;
+    z-index: -1;
+    background: var(--glow-gradient);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0;
+    animation: 3s spin linear infinite;
+    transition: opacity 0.2s;
+}
+
+/* The halo paints its gradient only over the element's own footprint (the
+   content-box, as in the original design) and lets the blur spread it
+   outward. Its box is grown by ~3x the blur radius, so the blur has faded out
+   completely before it reaches the mask's edge; otherwise the halo ends in a
+   hard line. */
+.project-card::before,
+.cool-border::before {
+    background-clip: content-box;
+}
+
+.project-card::before { --pad: 60px; filter: blur(20px); }
+.cool-border::before  { --pad: 30px; filter: blur(10px); }
+
+/* Declared on the glow layers themselves (not the element), so var(--angle)
+   resolves to the angle the spin animation is changing on those layers. */
+.project-card::after,
+.project-card::before {
+    --glow-gradient: conic-gradient(from var(--angle),
+            transparent 20%,
+            rgb(var(--glow-a)) 30%,
+            transparent 40%,
+            transparent 70%,
+            rgb(var(--glow-b)) 80%,
+            transparent 90%);
 }
 
 .cool-border::after,
 .cool-border::before {
-    content: '';
-    position: absolute;
-    inset: calc(-1 * var(--glow-ring) - 1px);
-    border-radius: 9px;
-    pointer-events: none;
-    z-index: -1;
-    background: conic-gradient(from var(--angle),
+    --glow-gradient: conic-gradient(from var(--angle),
             transparent 0%,
             rgb(var(--glow-a)) 100%);
-    opacity: 0;
-    animation: 3s spin linear infinite;
-    /* Negative delay = jump straight to hidden on mouse-leave: the
-       backdrop-filter returns at once, which moves the glow in FRONT of the
-       card background, so it must not linger. */
-    transition: opacity 0.2s -0.2s;
 }
 
-.cool-border::before {
-    filter: blur(10px);
-}
-
+.project-card:hover::after,
+.project-card.mobile-hover::after,
 .cool-border:hover::after {
     opacity: 1;
-    /* Wait for the card background to finish turning opaque, or the glow
-       shows through it. */
-    transition: opacity 0.2s 0.2s;
 }
 
+.project-card:hover::before,
+.project-card.mobile-hover::before,
 .cool-border:hover::before {
     opacity: var(--glow-halo);
-    transition: opacity 0.2s 0.2s;
-}
-
-.timeline-item.cool-border {
-    display: block;
-    border-radius: 12px;
-}
-
-.timeline-item.cool-border::after,
-.timeline-item.cool-border::before {
-    border-radius: 13px;
 }
 
 @property --angle {
